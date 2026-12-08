@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.1.9",
+      "name": "AgentRoles v0.1.9",
+      "publishedAt": "2026-12-08",
+      "body": "### 变更\n\n- 移除内置「Notion 任务库」技能及其 9 个工具\n- 移除「设置 → Notion 集成」页、对应 IPC 与类型定义\n- 删除 Notion 集成文档与相关测试，其余文档同步更新\n\n### 注意\n\n- 老配置里保存的 Notion Token、数据库 ID 与技能启用状态会在启动时清理，之后无法恢复\n- 「需求记录员」示例角色改为把任务写入长期记忆\n- 安装包未签名，Windows 可能提示未知发布者\n- 自动更新会静默安装并重启应用；也可以直接下载下方安装包手动升级",
+      "htmlUrl": "https://github.com/Evanpatchouli/AgentRoles/releases/tag/v0.1.9",
+      "prerelease": false
+    },
+    {
       "version": "0.1.8",
       "name": "AgentRoles v0.1.8",
       "publishedAt": "2026-12-08",
