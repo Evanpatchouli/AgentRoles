@@ -27,18 +27,6 @@ export function defaultModel(): ModelSettings {
 
 export function defaultSkillState(skillId: string): SkillState {
   switch (skillId) {
-    case 'notion':
-      return {
-        enabled: false,
-        settings: {
-          databaseId: '',
-          titleProperty: '',
-          statusProperty: '',
-          priorityProperty: '',
-          dueProperty: '',
-          token: ''
-        }
-      }
     case 'memory':
       return { enabled: true, settings: {} }
     case 'filesystem':
@@ -54,7 +42,6 @@ export function defaultSkillState(skillId: string): SkillState {
 
 export function defaultSettings(workspaceDir: string): AppSettings {
   return {
-    notion: { token: '', databaseId: '' },
     ingress: {
       enabled: true,
       port: 43110,

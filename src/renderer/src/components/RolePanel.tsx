@@ -260,7 +260,7 @@ export function RolePanel({
               value={draft.tagline}
               maxLength={60}
               onChange={(event) => setDraft({ ...draft, tagline: event.target.value })}
-              placeholder="例如：接住每一条需求，沉淀到 Notion"
+              placeholder="例如：接住每一条需求，沉淀成可执行的任务"
             />
           </Field>
 

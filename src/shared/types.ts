@@ -146,12 +146,6 @@ export interface Agent {
   updatedAt: number
 }
 
-export interface NotionSettings {
-  token: string
-  /** 默认任务数据库 */
-  databaseId: string
-}
-
 export interface IngressSettings {
   enabled: boolean
   port: number
@@ -175,7 +169,6 @@ export interface MemorySettings {
 }
 
 export interface AppSettings {
-  notion: NotionSettings
   ingress: IngressSettings
   memory: MemorySettings
   /** 技能可读写的本地工作目录 */
@@ -545,7 +538,6 @@ export interface AgentRolesApi {
   setTheme(theme: ThemeMode): Promise<AppSettings>
   testModel(model: ModelSettings): Promise<TestResult>
   listModels(model: ModelSettings): Promise<ModelListResult>
-  testNotion(notion: NotionSettings): Promise<TestResult>
   testEmbedding(embedding: EmbeddingSettings): Promise<TestResult>
   importSkillFolder(): Promise<SkillImportOutcome>
   importSkillFromUrl(url: string): Promise<SkillImportOutcome>

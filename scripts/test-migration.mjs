@@ -27,8 +27,7 @@ const agent = {
     maxTokens: 1024
   },
   skills: {
-    memory: { enabled: true, settings: {} },
-    notion: { enabled: false, settings: {} }
+    memory: { enabled: true, settings: {} }
   },
   autoRun: false,
   createdAt: 1700000000000,
@@ -41,7 +40,6 @@ fs.writeFileSync(
     version: 1,
     agents: [agent],
     settings: {
-      notion: { token: '', databaseId: '' },
       ingress: { enabled: false, port: 43198, token: 'legacy-token' },
       workspaceDir: workspace,
       theme: 'dark'

@@ -6,7 +6,6 @@ AgentRoles 是一个本地优先的多角色 Agent 桌面工作台。本目录�
 
 - [项目 README](../README.md)：功能概览、快速开始、打包与常见配置
 - [自定义技能](custom-skills.md)：导入 SKILL.md 技能包、参考文件与脚本
-- [Notion 集成](notion.md)：创建任务、更新状态、属性映射与排查
 
 ## 外部 Agent 接入
 
@@ -18,7 +17,7 @@ AgentRoles 是一个本地优先的多角色 Agent 桌面工作台。本目录�
 
 - [架构说明](architecture.md)：数据模型、运行流程、存储、窗口与更新；含[记忆检索与提取](architecture.md#记忆检索与提取)
 - [发布与检查更新](release-and-update.md)：版本号、GitHub Release、新功能记录与更新检查
-- [故障排查](troubleshooting.md)：MCP、模型、Notion、更新与窗口问题
+- [故障排查](troubleshooting.md)：MCP、模型、更新与窗口问题
 
 ## 文档检查
 

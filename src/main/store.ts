@@ -123,10 +123,10 @@ export class Store {
       parsed?.settings?.workspaceDir ||
         path.join(app.getPath('documents'), 'AgentRoles Workspace')
     )
-    const settings: AppSettings = {
+    // 老配置里的 notion 字段属于已下线的技能，这里顺手丢掉
+    const settings = {
       ...base,
       ...(parsed.settings ?? {}),
-      notion: { ...base.notion, ...(parsed.settings?.notion ?? {}) },
       ingress: { ...base.ingress, ...(parsed.settings?.ingress ?? {}) },
       memory: {
         ...base.memory,
@@ -136,8 +136,8 @@ export class Store {
           ...(parsed.settings?.memory?.embedding ?? {})
         }
       }
-    }
-    settings.notion.token = unseal(settings.notion.token)
+    } as AppSettings & { notion?: unknown }
+    delete settings.notion
     settings.ingress.token =
       settings.ingress.token && !settings.ingress.token.startsWith('enc:')
         ? unseal(settings.ingress.token)
@@ -168,9 +168,8 @@ export class Store {
           settings: { ...(skills[id]?.settings ?? {}), ...(state.settings ?? {}) }
         }
       }
-      if (skills.notion?.settings.token) {
-        skills.notion.settings.token = unseal(skills.notion.settings.token)
-      }
+      // 已下线的内置技能不再保留在角色状态里
+      delete skills.notion
       return {
         ...agent,
         skills,
@@ -485,16 +484,12 @@ export class Store {
 
   private async persistConfig(): Promise<void> {
     const snapshot = clone(this.config)
-    snapshot.settings.notion.token = seal(snapshot.settings.notion.token)
     snapshot.settings.ingress.token = seal(snapshot.settings.ingress.token)
     snapshot.settings.memory.embedding.apiKey = seal(
       snapshot.settings.memory.embedding.apiKey
     )
     for (const agent of snapshot.agents) {
       agent.model.apiKey = seal(agent.model.apiKey ?? '')
-      if (agent.skills?.notion?.settings?.token) {
-        agent.skills.notion.settings.token = seal(agent.skills.notion.settings.token)
-      }
     }
     const tmp = this.configPath + '.tmp'
     await fsp.writeFile(tmp, JSON.stringify(snapshot, null, 2), 'utf8')

@@ -50,7 +50,6 @@ const api: AgentRolesApi = {
   setTheme: (theme) => ipcRenderer.invoke('theme:set', theme),
   testModel: (model) => ipcRenderer.invoke('model:test', model),
   listModels: (model) => ipcRenderer.invoke('model:list', model),
-  testNotion: (notion) => ipcRenderer.invoke('notion:test', notion),
   testEmbedding: (embedding) => ipcRenderer.invoke('embedding:test', embedding),
   chooseWorkspace: () => ipcRenderer.invoke('workspace:choose'),
   restartIngress: () => ipcRenderer.invoke('ingress:restart'),

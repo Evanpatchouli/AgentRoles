@@ -11,7 +11,6 @@ flowchart LR
   MAIN --> ENGINE[Agent 运行时]
   ENGINE --> LLM[模型 API]
   ENGINE --> TOOLS[技能工具]
-  TOOLS --> NOTION[Notion API]
   TOOLS --> FS[本地文件]
   TOOLS --> HTTP[网络 / 终端]
   EXT[Codex / Claude Code / DSH / 脚本] -->|HTTP / MCP / CLI| ING[本地接入服务]
@@ -140,7 +139,6 @@ interface SkillDefinition {
 
 当前技能：
 
-- Notion：9 个任务/页面工具
 - 记忆：按角色隔离的结构化记录（`MemoryStore`），支持搜索、分页、置顶、过期与自动召回
 - 文件：工作区内的读写
 - HTTP：带超时的通用请求
@@ -179,7 +177,7 @@ interface SkillDefinition {
 - 长期记忆的读改写统一走 `MemoryStore.update(agentId, mutator)`：同一角色在进程内串行，不同角色互不影响；读取不加锁，因为正式文件只通过 rename 原子替换。
 - 每次写入前把当前文件复制为 `.bak`；主文件解析失败时回退到 `.bak`，避免一次损坏丢掉全部记忆。
 - 会话写入做 350ms 防抖，运行结束时强制落盘。
-- API Key、Notion Token、Embedding API Key 使用 ~~~safeStorage~~~ 加密后写入 config.json；Windows 下由 DPAPI 保护。
+- API Key 与 Embedding API Key 使用 ~~~safeStorage~~~ 加密后写入 config.json；Windows 下由 DPAPI 保护。
 - 应用启动时把状态加载到内存，渲染进程通过 IPC 读取。
 - 外观主题（~~~system / light / dark~~~）保存在 settings 中；主进程同步 `nativeTheme.themeSource` 与 Windows 标题栏 overlay 配色，渲染进程根据设置或系统偏好切换 CSS 变量。
 - 测试可以用 ~~~AGENTROLES_USER_DATA~~~ 指定隔离的数据目录。
@@ -241,19 +239,17 @@ MCP 与 CLI 都是薄客户端：读取参数/环境变量后调用 HTTP 接口�
 | 命令 | 覆盖 |
 | --- | --- |
 | ~~~npm run typecheck~~~ | 主进程与渲染进程类型 |
-| ~~~npm run test:notion~~~ | 模拟 Notion API，验证创建/查询/更新与属性映射 |
 | ~~~npm run test:integrations~~~ | CLI 与 MCP Server 对 HTTP 入口的调用 |
 | ~~~npm run test:update~~~ | 语义化版本比较（含预发布版本）、安装包资产选择、SHA-256 摘要与自动更新前置校验 |
 | ~~~npm run test:skills~~~ | SKILL.md frontmatter、ZIP 解包、本地/ZIP 导入、路径越界与删除 |
 | ~~~npm run test:migration~~~ | 旧版单会话消息迁移为默认会话 |
 | ~~~npm run test:e2e~~~ | Playwright 启动真实 Electron，mock 模型完成工具循环、多会话创建/切换/隔离、自定义技能启用/保存、外部消息按 session 路由 |
 
-E2E 使用临时 userData 与随机端口，不接触真实 Notion 或真实模型。
+E2E 使用临时 userData 与随机端口，不接触真实模型或外部服务。
 
 ## 10. 可扩展方向
 
 - 会话重命名、归档与按项目自动路由
 - 工具执行审批与审计日志
 - 定时任务与工作流编排
-- Notion 2025 data sources API
 - 更多模型协议（Gemini、Bedrock、本地推理）

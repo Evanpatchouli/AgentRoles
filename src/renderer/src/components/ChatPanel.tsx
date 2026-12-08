@@ -66,10 +66,7 @@ export function ChatPanel({
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const stick = useRef(true)
 
-  const suggestions =
-    agent.skills.notion?.enabled
-      ? ['记录一条新需求：支持导出周报', '把「登录页改版」标记为进行中', '查一下当前未完成的任务']
-      : SUGGESTIONS_DEFAULT
+  const suggestions = SUGGESTIONS_DEFAULT
 
   useLayoutEffect(() => {
     bottomRef.current?.scrollIntoView({ block: 'end' })
@@ -248,17 +245,15 @@ export function ChatPanel({
                 .slice(0, 4)
                 .map(([id]) => (
                   <span className="empty-skill" key={id}>
-                    {id === 'notion'
-                      ? 'Notion 任务库'
-                      : id === 'memory'
-                        ? '长期记忆'
-                        : id === 'filesystem'
-                          ? '本地文件'
-                          : id === 'http'
-                            ? '网络请求'
-                            : id === 'shell'
-                              ? '终端命令'
-                              : id}
+                    {id === 'memory'
+                      ? '长期记忆'
+                      : id === 'filesystem'
+                        ? '本地文件'
+                        : id === 'http'
+                          ? '网络请求'
+                          : id === 'shell'
+                            ? '终端命令'
+                            : id}
                   </span>
                 ))}
               {Object.values(agent.skills).filter((state) => state.enabled).length === 0 ? (

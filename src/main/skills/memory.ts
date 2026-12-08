@@ -80,7 +80,7 @@ export const memorySkill: SkillDefinition = {
     {
       name: 'memory_set',
       description:
-        '写入或覆盖一条长期记忆。key 简短唯一，例如 notion_database_id。同一 key 会更新原记录而不是新增。',
+        '写入或覆盖一条长期记忆。key 简短唯一，例如 report_format。同一 key 会更新原记录而不是新增。',
       parameters: {
         type: 'object',
         properties: {

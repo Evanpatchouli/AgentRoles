@@ -12,7 +12,6 @@ import type {
   MemoryInput,
   ModelListResult,
   ModelSettings,
-  NotionSettings,
   RuntimePaths,
   SessionPatch,
   TestResult,
@@ -45,82 +44,6 @@ interface IpcDeps {
 
 function normalizeWorkspace(value: string): string {
   return path.resolve(value.trim())
-}
-
-async function testNotion(notion: NotionSettings): Promise<TestResult> {
-  const token = notion.token.trim()
-  if (!token) return { ok: false, message: '请先填写 Notion Integration Token' }
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 20000)
-  const headers = {
-    Authorization: 'Bearer ' + token,
-    'Notion-Version': '2022-06-28',
-    'User-Agent': 'AgentRoles/0.1'
-  }
-  try {
-    if (notion.databaseId.trim()) {
-      const compact = notion.databaseId.replace(/-/g, '')
-      const match = compact.match(/[0-9a-fA-F]{32}/)
-      const databaseId = match ? match[0] : notion.databaseId.trim()
-      const response = await fetch('https://api.notion.com/v1/databases/' + databaseId, {
-        headers,
-        signal: controller.signal
-      })
-      const text = await response.text()
-      let data: any = null
-      try {
-        data = JSON.parse(text)
-      } catch {
-        /* ignore */
-      }
-      if (!response.ok) {
-        return {
-          ok: false,
-          message:
-            '连接失败（HTTP ' + response.status + '）：' +
-            (data?.message || text.slice(0, 200))
-        }
-      }
-      const title = Array.isArray(data?.title)
-        ? data.title.map((item: any) => item.plain_text ?? '').join('')
-        : ''
-      const count = Object.keys(data?.properties ?? {}).length
-      return {
-        ok: true,
-        message: '已连接数据库「' + (title || '未命名') + '」，共 ' + count + ' 个属性',
-        detail: databaseId
-      }
-    }
-    const response = await fetch('https://api.notion.com/v1/users/me', {
-      headers,
-      signal: controller.signal
-    })
-    const text = await response.text()
-    let data: any = null
-    try {
-      data = JSON.parse(text)
-    } catch {
-      /* ignore */
-    }
-    if (!response.ok) {
-      return {
-        ok: false,
-        message:
-          '连接失败（HTTP ' + response.status + '）：' +
-          (data?.message || text.slice(0, 200))
-      }
-    }
-    const name = data?.name || data?.bot?.owner?.user?.name || 'Notion Integration'
-    return {
-      ok: true,
-      message: 'Token 有效（' + name + '）。填写数据库 ID 后可进一步校验数据库权限。'
-    }
-  } catch (error: any) {
-    if (error?.name === 'AbortError') return { ok: false, message: '连接超时（20 秒）' }
-    return { ok: false, message: '连接失败：' + (error?.message ?? String(error)) }
-  } finally {
-    clearTimeout(timer)
-  }
 }
 
 async function testModel(model: ModelSettings): Promise<TestResult> {
@@ -465,10 +388,6 @@ export function registerIpc(deps: IpcDeps): void {
     const settings: AppSettings = {
       ...structuredClone(input),
       workspaceDir: normalizeWorkspace(input.workspaceDir || current.workspaceDir),
-      notion: {
-        token: (input.notion?.token ?? '').trim(),
-        databaseId: (input.notion?.databaseId ?? '').trim()
-      },
       ingress: {
         enabled: Boolean(input.ingress?.enabled),
         port: Math.min(65535, Math.max(1024, Number(input.ingress?.port) || 43110)),
@@ -530,10 +449,6 @@ export function registerIpc(deps: IpcDeps): void {
         latencyMs: Date.now() - started
       }
     }
-  })
-
-  ipcMain.handle('notion:test', async (_event, notion: NotionSettings) => {
-    return testNotion(notion)
   })
 
   ipcMain.handle(

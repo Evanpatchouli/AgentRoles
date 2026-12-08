@@ -202,28 +202,6 @@ export function SkillsPanel({
 
                 {state.enabled && skill.settings.length > 0 ? (
                   <div className="skill-settings">
-                    {skill.id === 'notion' ? (
-                      <div className="skill-global-hint">
-                        <span
-                          className={
-                            'badge ' + (settings.notion.token ? 'badge-ok' : 'badge-muted')
-                          }
-                        >
-                          {settings.notion.token ? '全局 Token 已配置' : '全局 Token 未配置'}
-                        </span>
-                        <span className="muted">
-                          {settings.notion.databaseId
-                            ? '默认数据库：' + settings.notion.databaseId
-                            : '未设置默认数据库'}
-                        </span>
-                        <button
-                          className="link-btn"
-                          onClick={() => notify('info', '在左侧「设置 → Notion 集成」里填写全局配置')}
-                        >
-                          去哪里配置？
-                        </button>
-                      </div>
-                    ) : null}
                     {skill.id === 'filesystem' ? (
                       <div className="skill-global-hint">
                         <span className="badge badge-muted">工作区</span>

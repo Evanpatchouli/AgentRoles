@@ -18,10 +18,7 @@ export function SettingsView({
   const [draft, setDraft] = useState<AppSettings>(state.settings)
   const [saving, setSaving] = useState(false)
   const [showToken, setShowToken] = useState(false)
-  const [showNotionToken, setShowNotionToken] = useState(false)
   const [showEmbeddingKey, setShowEmbeddingKey] = useState(false)
-  const [notionTest, setNotionTest] = useState<TestResult | null>(null)
-  const [testingNotion, setTestingNotion] = useState(false)
   const [embeddingTest, setEmbeddingTest] = useState<TestResult | null>(null)
   const [testingEmbedding, setTestingEmbedding] = useState(false)
   const [paths, setPaths] = useState<RuntimePaths | null>(null)
@@ -38,7 +35,6 @@ export function SettingsView({
       return
     }
     setDraft(state.settings)
-    setNotionTest(null)
     setEmbeddingTest(null)
   }, [state.settings])
 
@@ -97,10 +93,6 @@ export function SettingsView({
     setDraft({ ...draft, ingress: { ...draft.ingress, ...patch } })
   }
 
-  function updateNotion(patch: Partial<AppSettings['notion']>): void {
-    setDraft({ ...draft, notion: { ...draft.notion, ...patch } })
-  }
-
   function updateMemory(patch: Partial<AppSettings['memory']>): void {
     setDraft({ ...draft, memory: { ...draft.memory, ...patch } })
   }
@@ -134,19 +126,6 @@ export function SettingsView({
     if (saved) setDraft(saved.settings)
   }
 
-  async function testNotion(): Promise<void> {
-    setTestingNotion(true)
-    setNotionTest(null)
-    try {
-      const result = await window.api.testNotion(draft.notion)
-      setNotionTest(result)
-    } catch (error: any) {
-      setNotionTest({ ok: false, message: error?.message ?? String(error) })
-    } finally {
-      setTestingNotion(false)
-    }
-  }
-
   async function testEmbedding(): Promise<void> {
     setTestingEmbedding(true)
     setEmbeddingTest(null)
@@ -165,7 +144,7 @@ export function SettingsView({
       <header className="page-head">
         <div>
           <h1>设置</h1>
-          <p>外部 Agent 如何找到你、Notion 写到哪里、记忆如何检索，以及本地工作区的位置。</p>
+          <p>外部 Agent 如何找到你、记忆如何检索，以及本地工作区的位置。</p>
         </div>
         <div className="panel-head-actions">
           <span className={'dirty-flag' + (dirty ? ' is-dirty' : '')}>
@@ -292,54 +271,6 @@ export function SettingsView({
                   <span className="ingress-log-time">{timeLabel(record.at)}</span>
                 </div>
               ))}
-            </div>
-          ) : null}
-        </section>
-
-        <section className="settings-card">
-          <SectionTitle
-            title="Notion 集成"
-            subtitle="需求记录员等角色通过 Notion Integration 写入任务。记得在 Notion 里把目标数据库「共享」给这个 Integration。"
-          />
-          <Field label="Integration Token" hint="以 secret_ 或 ntn_ 开头；保存时加密。">
-            <div className="secret-input">
-              <input
-                type={showNotionToken ? 'text' : 'password'}
-                value={draft.notion.token}
-                onChange={(event) => updateNotion({ token: event.target.value })}
-                placeholder="ntn_…"
-                spellCheck={false}
-              />
-              <button
-                className="btn btn-ghost btn-sm"
-                onClick={() => setShowNotionToken((value) => !value)}
-              >
-                {showNotionToken ? '隐藏' : '显示'}
-              </button>
-            </div>
-          </Field>
-          <Field label="默认任务数据库 ID" hint="可粘贴数据库链接，系统会自动提取 32 位 ID。">
-            <input
-              value={draft.notion.databaseId}
-              onChange={(event) => updateNotion({ databaseId: event.target.value })}
-              placeholder="https://www.notion.so/… 或 32 位 ID"
-              spellCheck={false}
-            />
-          </Field>
-          <div className="test-row">
-            <div>
-              <h3>连接测试</h3>
-              <p>用当前填写的 Token 校验权限；填了数据库 ID 时会一并读取数据库结构。</p>
-            </div>
-            <button className="btn btn-ghost" disabled={testingNotion} onClick={() => void testNotion()}>
-              {testingNotion ? <Spinner size={14} /> : <Icon name="plug" size={15} />}
-              {testingNotion ? '测试中…' : '测试 Notion'}
-            </button>
-          </div>
-          {notionTest ? (
-            <div className={'test-result ' + (notionTest.ok ? 'is-ok' : 'is-bad')}>
-              <Icon name={notionTest.ok ? 'check' : 'alert'} size={15} />
-              <span>{notionTest.message}</span>
             </div>
           ) : null}
         </section>

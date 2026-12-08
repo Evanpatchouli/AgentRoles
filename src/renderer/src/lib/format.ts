@@ -51,15 +51,6 @@ export function truncate(text: string, max = 120): string {
 
 export function prettyToolName(name: string): string {
   const map: Record<string, string> = {
-    notion_create_task: '创建 Notion 任务',
-    notion_update_task: '更新 Notion 任务',
-    notion_find_task: '查找 Notion 任务',
-    notion_get_database: '读取数据库结构',
-    notion_query_database: '查询 Notion 数据库',
-    notion_create_page: '创建 Notion 页面',
-    notion_update_page: '更新 Notion 页面',
-    notion_get_page: '读取 Notion 页面',
-    notion_search: '搜索 Notion',
     memory_set: '写入长期记忆',
     memory_search: '搜索长期记忆',
     memory_get: '读取长期记忆',
@@ -76,7 +67,6 @@ export function prettyToolName(name: string): string {
 }
 
 export function toolIcon(name: string): string {
-  if (name.startsWith('notion_')) return 'N'
   if (name.startsWith('memory_')) return '◉'
   if (name.startsWith('fs_')) return '▤'
   if (name === 'http_request') return '⇄'

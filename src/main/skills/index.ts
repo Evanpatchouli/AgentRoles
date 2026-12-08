@@ -2,7 +2,6 @@ import type { Agent, AppSettings, SkillMeta, SkillState } from '@shared/types'
 import { defaultSkillState } from '../defaults'
 import type { MemoryStore } from '../memory/store'
 import type { SkillDefinition, ToolContext, ToolSpec } from './types'
-import { notionSkill } from './notion'
 import { memorySkill } from './memory'
 import { filesystemSkill } from './filesystem'
 import { httpSkill } from './http'
@@ -15,7 +14,6 @@ import {
 } from './custom'
 
 export const SKILLS: SkillDefinition[] = [
-  notionSkill,
   memorySkill,
   filesystemSkill,
   httpSkill,
