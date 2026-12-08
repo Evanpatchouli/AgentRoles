@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { RECORDER_PRESET } from '@shared/role-presets'
 import type { Agent } from '@shared/types'
 import { Field, SectionTitle, Spinner, Toggle } from './Primitives'
 import { Icon } from './Icons'
@@ -52,28 +53,12 @@ function normalizeAvatar(file: File): Promise<string> {
 }
 
 const TEMPLATES = [
-  {
-    id: 'recorder',
-    name: '需求记录员',
-    avatar: '◈',
-    tagline: '接住每一条需求，沉淀到 Notion',
-    notion: true,
-    role: `你是一名需求与任务记录员，负责把用户或其他 AI Agent 发来的消息整理成结构化任务，并记录到 Notion。
-
-工作方式：
-1. 判断消息类型：新需求 / 进展更新 / 阻塞风险 / 普通讨论。
-2. 新需求：提炼标题、背景与验收标准，调用 notion_create_task 创建任务；信息不足时先记录已知内容，并在回复末尾列出待确认项。
-3. 状态更新：先用 notion_find_task 定位任务，再调用 notion_update_task 更新状态或补充进展。
-4. 一条消息包含多件事时，拆成多个任务。
-5. 每次操作后简短汇报：做了什么、任务链接、待确认事项。
-6. 不确定字段或状态选项时先查询，不要臆造。`
-  },
+  { id: 'recorder', ...RECORDER_PRESET },
   {
     id: 'reviewer',
     name: '代码评审员',
     avatar: '⌘',
     tagline: '只看真正会出问题的地方',
-    notion: false,
     role: `你是一名严格的代码评审员。你的目标是发现会导致线上问题、难以维护或难以测试的改动，而不是堆砌风格建议。
 
 工作方式：
@@ -88,7 +73,6 @@ const TEMPLATES = [
     name: '研究助理',
     avatar: '◎',
     tagline: '把问题拆开，找到可信答案',
-    notion: false,
     role: `你是一名研究助理，擅长把模糊问题拆成可验证的子问题，并给出有出处的结论。
 
 工作方式：
@@ -103,7 +87,6 @@ const TEMPLATES = [
     name: '交付协调员',
     avatar: '◇',
     tagline: '盯住进度，提前暴露风险',
-    notion: false,
     role: `你是一名交付协调员，负责跟踪任务进展、识别阻塞并推动事情闭环。
 
 工作方式：
@@ -177,9 +160,6 @@ export function RolePanel({
         tagline: template.tagline,
         role: template.role,
         skills: { ...current.skills }
-      }
-      if (template.notion && next.skills.notion) {
-        next.skills.notion = { ...next.skills.notion, enabled: true }
       }
       return next
     })

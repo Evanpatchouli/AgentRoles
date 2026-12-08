@@ -9,7 +9,7 @@ AgentRoles 是一个本地优先的桌面多 Agent 工作台。你可以为「�
 - 独立的技能组合（Notion、长期记忆、本地文件、HTTP、终端）
 - 独立的会话与外部消息收件箱
 
-外部 Agent（Codex、Claude Code、DSH、脚本）可以通过 **HTTP / MCP / CLI** 把消息投递给指定角色。内置示例「需求记录员」会把需求整理成任务并写入你的 Notion。
+外部 Agent（Codex、Claude Code、DSH、脚本）可以通过 **HTTP / MCP / CLI** 把消息投递给指定角色。内置示例「需求记录员」会把需求整理成可执行的任务，并按角色启用的技能决定记录位置：开启 Notion 技能就写进任务库，否则落到长期记忆或直接在对话里给出。
 
 完整文档见 [docs/README.md](docs/README.md)。
 
@@ -44,7 +44,7 @@ npm install
 npm run dev
 ```
 
-首次启动会自动创建一个「需求记录员」示例角色，并启用 Notion 与长期记忆技能。
+首次启动会自动创建一个「需求记录员」示例角色，并启用长期记忆技能。Notion 等记录类技能默认关闭，需要时在「技能」页按需开启。
 
 如果 Electron 二进制下载缓慢，可以在安装前设置镜像：
 
@@ -56,7 +56,7 @@ npm install
 ### 第一次配置
 
 1. **模型**：进入角色 →「模型」，选择预设或填入 OpenAI 兼容 / Anthropic 服务与 Key；点「获取模型」可从服务端拉取模型列表，也可以直接手动输入模型名。保存后点「测试连接」。
-2. **Notion**：在「设置 → Notion 集成」填写 Integration Token 与默认数据库 ID，点「测试 Notion」。记得在 Notion 中把数据库共享给该 Integration。
+2. **Notion（可选）**：用 Notion 记录任务时，在「设置 → Notion 集成」填写 Integration Token 与默认数据库 ID，点「测试 Notion」，再到角色「技能」页开启 Notion 技能。记得在 Notion 中把数据库共享给该 Integration。
 3. **角色**：「角色」页可以修改职责、套用模板、决定是否自动处理外部消息。
 4. **技能**：「技能」页按需启停。Notion 技能可以覆盖数据库 ID 与属性名。
 5. **外部接入**：「设置 → 外部接入」可以看到端口、Token、cURL / MCP / CLI 示例。
