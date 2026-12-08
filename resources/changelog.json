@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.1.8",
+      "name": "AgentRoles v0.1.8",
+      "publishedAt": "2026-12-08",
+      "body": "### 改进\n\n- 「需求记录员」不再默认启用 Notion 技能，改为按角色已启用的技能决定记录位置：任务库 → 长期记忆 → 直接回复\n- 新建角色套用「需求记录员」模板时不再自动开启 Notion，也不会改动其他技能开关\n- 记录员的职责描述与具体任务库解耦，示例角色与新建模板共用同一份文案\n\n### 注意\n\n- 已有配置不受影响：升级前创建的记录员仍保持原有 Notion 技能状态，可在「技能」页按需关闭\n- 安装包未签名，Windows 可能提示未知发布者\n- 自动更新会静默安装并重启应用；也可以直接下载下方安装包手动升级",
+      "htmlUrl": "https://github.com/Evanpatchouli/AgentRoles/releases/tag/v0.1.8",
+      "prerelease": false
+    },
+    {
       "version": "0.1.7",
       "name": "AgentRoles v0.1.7",
       "publishedAt": "2026-11-24",

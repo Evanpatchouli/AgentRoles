@@ -2,8 +2,8 @@
 
 本文按入口整理常见问题。更多配置细节见 [MCP 接入](mcp.md)、[接入总览](integrations.md) 和 [发布与检查更新](release-and-update.md)。
 
-- 适用版本：AgentRoles v0.1.7
-- 最后验证：2026-11-24
+- 适用版本：AgentRoles v0.1.8
+- 最后验证：2026-12-08
 
 ## 1. MCP / Codex 连不上
 
